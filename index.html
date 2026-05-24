@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABII Auto Services Limited | Professional Vehicle Care & Maintenance</title>
+    <style>
+        /* Modern Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a365d;    /* Deep Automotive Blue */
+            --secondary: #e53e3e;  /* Accent Racing Red */
+            --dark: #2d3748;       /* Charcoal Text/Background */
+            --light: #f7fafc;      /* Clean Light Gray */
+        }
+
+        body {
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.95), rgba(45, 55, 72, 0.9)), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 85vh;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px; /* offset for fixed header */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background-color: var(--secondary);
+            color: #ffffff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background-color: #c53030;
+            transform: translateY(-2px);
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light);
+            padding: 80px 20px;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        /* Booking / Contact Form */
+        .contact {
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-info {
+            margin-bottom: 20px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .footer-info a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Mobile Viewports */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">SABII <span>AUTO</span></div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About Us</a>
+                <a href="#book">Book Service</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Expert Care For Every Mile Ahead</h1>
+            <p>From precision diagnostics to premium routine maintenance, SABII Auto Services Limited keeps your vehicle performing at its absolute peak.</p>
+            <a href="#book" class="cta-btn">Schedule an Appointment</a>
+        </div>
+    </section>
+
+    <!-- Premium Core Services -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Diagnostics & Tuning</h3>
+                <p>Advanced system scanning to isolate hidden performance faults and preserve vehicle health.</p>
+            </div>
+            <div class="card">
+                <h3>Scheduled Maintenance</h3>
+                <p>Comprehensive oil updates, filter replacements, and multipoint fluid inspections.</p>
+            </div>
+            <div class="card">
+                <h3>Brakes & Suspension</h3>
+                <p>Top-tier pad replacements, rotor resurfacing, and complete alignment setups for safety.</p>
+            </div>
+            <div class="card">
+                <h3>Engine & Transmission</h3>
+                <p>Highly complex, precise engine overhauls and transmission repairs handled by pros.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Enterprise -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">Why Choose SABII Auto?</h2>
+                <p>At SABII Auto Services Limited, we approach modern automotive care through a blend of technical expertise and strict engineering standards. Your vehicle is a complex machine, and our shop ensures it receives premium grade oversight.</p>
+                <p>Whether you manage a private commuter vehicle or oversee a commercial company fleet, our mechanical standards stay consistent: fast turnaround, explicit transparency, and durable workmanship.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="book" class="contact">
+        <h2 class="section-title">Book an Appointment</h2>
+        <form onsubmit="alert('Thank you for booking! SABII Auto will reach out shortly.'); return false;">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="service">Select Needed Care</label>
+                <select id="service">
+                    <option>Full Diagnostics Scan</option>
+                    <option>Routine Oil & Filter Change</option>
+                    <option>Braking System Repair</option>
+                    <option>Other Mechanical Fix</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="details">Additional Notes / Vehicle Model</label>
+                <textarea id="details" rows="4" placeholder="E.g., 2022 Toyota Camry, squeaking sound when braking"></textarea>
+            </div>
+            <button type="submit" class="cta-btn" style="width: 100%;">Submit Reservation Request</button>
+        </form>
+    </section>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="footer-info">
+            <p><strong>SABII AUTO SERVICES LIMITED</strong></p>
+            <p>1 Grace Apartments, 1 Conservation Road, Lekki, Lagos, Nigeria</p>
+            <p>Inquiries: <a href="mailto:Sabiiautoslimited@gmail.com">Sabiiautoslimited@gmail.com</a></p>
+        </div>
+        <p style="font-size: 12px; opacity: 0.6;">&copy; 2026 SABII Auto Services Limited. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
